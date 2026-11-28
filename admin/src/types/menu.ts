@@ -1,0 +1,37 @@
+import { HTMLAttributeAnchorTarget, ReactNode } from 'react'
+
+export type MenuItemType = {
+  key: string
+  label: string
+  isTitle?: boolean
+  icon?: string
+  url?: string
+  badge?: {
+    variant: string
+    text: string
+  }
+  parentKey?: string
+  target?: HTMLAttributeAnchorTarget
+  isDisabled?: boolean
+  children?: MenuItemType[]
+  // Role-based access
+  allowedRoles?: ('admin' | 'vendor' | 'user')[]
+  // Vendor service-based access (for vendors only)
+  allowedServices?: ('film_trade' | 'events' | 'movie_watch')[]
+}
+
+export type SubMenus = {
+  item: MenuItemType
+  linkClassName?: string
+  subMenuClassName?: string
+  activeMenuItems?: Array<string>
+  toggleMenu?: (item: MenuItemType, status: boolean) => void
+  className?: string
+}
+
+export type TabMenuItem = {
+  index: number
+  name: string
+  icon?: string
+  tab: ReactNode
+}
